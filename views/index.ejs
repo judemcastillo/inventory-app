@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="../public/styles.css" />
+		<title>Inventory</title>
+	</head>
+	<body>
+		<nav>
+			<a href="/">Home</a>
+			<a href="/add">Add Item</a>
+			<a href="/search">Search</a>
+			<a href="/login">Login</a>
+		</nav>
+		<h1><%= title %></h1>
+		<ul>
+			<% items.forEach(item => { %>
+			<li>
+				<h2><%= item.name %></h2>
+				<p>ID: <%= item.id %></p>
+				<p>Brand: <%= item.brand %></p>
+				<p>Size: <%= item.size %></p>
+				<p>Price: $<%= item.price %></p>
+				<p>Quantity: <%= item.quantity %></p>
+				<p>Category: <%= item.category_name %></p>
+				<p>Tags: <%= item.tags.join(", ") %></p>
+			</li>
+			<li>
+				<a href="/item/<%= item.id %>">Edit</a>
+				<form
+					method="post"
+					action="/item/<%= item.id %>?_method=DELETE"
+					style="display: inline"
+				>
+					<button type="submit">Delete</button>
+				</form>
+			</li>
+			<% }) %>
+		</ul>
+	</body>
+</html>
