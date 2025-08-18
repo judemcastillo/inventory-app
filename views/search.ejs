@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 12px; }
+    label { display: block; margin: .3rem 0; }
+    fieldset { margin: .5rem 0; }
+    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+    th, td { border: 1px solid #ddd; padding: 6px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1><%= title %></h1>
+  <a href="/">Back to menu</a>
+
+  <form method="get" action="/search">
+    <label>Text
+      <input name="q" placeholder="name, brand, size" value="<%= filters.q || '' %>">
+    </label>
+
+    <label>Category
+      <select name="category_id">
+        <option value="">(any)</option>
+        <% categories.forEach(c => { %>
+          <option value="<%= c.id %>" <%= filters.category_id === String(c.id) ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <fieldset>
+      <legend>Tags</legend>
+      <% tags.forEach(t => { %>
+        <label style="display:inline-block;margin-right:12px">
+          <input type="checkbox" name="tags" value="<%= t.id %>"
+            <%= (filters.tagIds||[]).includes(t.id) ? 'checked' : '' %> />
+          <%= t.name %>
+        </label>
+      <% }) %>
+    </fieldset>
+
+    <label>Match
+      <select name="match">
+        <option value="any" <%= filters.match==='any'?'selected':'' %>>any selected tag</option>
+        <option value="all" <%= filters.match==='all'?'selected':'' %>>all selected tags</option>
+      </select>
+    </label>
+
+    <button type="submit">Search</button>
+    
+  </form>
+
+  <% if (!searched) { %>
+  <p>Start by entering text, selecting a category, or choosing tags, then click <strong>Search</strong>.</p>
+<% } %>
+
+<% if (searched) { %>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th><th>Brand</th><th>Size</th><th>Price</th><th>Qty</th><th>Category</th><th>Tags</th><th>Edit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!items.length) { %>
+        <tr><td colspan="8">No items found.</td></tr>
+      <% } %>
+      <% items.forEach(i => { %>
+        <tr>
+          <td><%= i.name %></td>
+          <td><%= i.brand || '-' %></td>
+          <td><%= i.size || '-' %></td>
+          <td>$<%= Number(i.price).toFixed(2) %></td>
+          <td><%= i.quantity %></td>
+          <td><%= i.category_name || '-' %></td>
+          <td><%= (i.tags || []).join(', ') %></td>
+          <td><a href="/item/<%= i.id %>">Edit</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+</body>
+</html>

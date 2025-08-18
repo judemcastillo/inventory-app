@@ -74,5 +74,19 @@
   <form method="post" action="/item/<%= item.id %>?_method=DELETE" style="margin-top:1rem">
     <button type="submit" onclick="return confirm('Delete this item?')">Delete</button>
   </form>
+  <hr>
+
+<h3>Create category</h3>
+<form method="post" action="/categories">
+  <input name="category_name" placeholder="e.g. Bakery" required>
+  <button type="submit">Create</button>
+</form>
+
+<h3>Create tag</h3>
+<form method="post" action="/tags">
+  <input name="tag_name" placeholder="e.g. organic" required>
+  <button type="submit">Create</button>
+</form>
+
 </body>
 </html>
